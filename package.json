@@ -1,0 +1,34 @@
+{
+  "name": "prelory-system",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "desktop": "electron .",
+    "build-installer": "electron-builder",
+    "dist": "npm run build-installer"
+  },
+  "devDependencies": {
+    "electron": "^38.2.1",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.prelory.system",
+    "productName": "Prelory System",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "backend/**/*",
+      "frontend/build/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    }
+  },
+  "dependencies": {
+    "file-saver": "^2.0.5",
+    "xlsx": "^0.18.5"
+  }
+}

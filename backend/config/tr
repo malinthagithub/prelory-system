@@ -1,0 +1,120 @@
+1️⃣ Find the database server
+
+You need to know where the database lives:
+
+Ask your IT or admin for the database server IP or hostname.
+
+Example: it could be something like 192.168.0.50 or dbserver.jb.lk.
+
+Also get the port (usually MySQL uses 3306).
+
+2️⃣ Get credentials
+
+You will need:
+
+Username (e.g., payrolluser)
+
+Password (e.g., malintha1234)
+
+Database name (e.g., payroll_db)
+
+Make sure the user is allowed to connect from your PC’s IP.
+
+3️⃣ Check network access
+
+Your PC must be on the company LAN (Ethernet or VPN).
+
+Test connectivity:
+
+ping <db_server_ip>
+
+
+Test MySQL port is reachable:
+
+Test-NetConnection -ComputerName <db_server_ip> -Port 3306
+
+
+✅ If both work, your PC can reach the server.
+
+4️⃣ Connect to the database
+Option A: Using Node.js
+const mysql = require('mysql2/promise');
+
+const pool = mysql.createPool({
+  host: '<db_server_ip>',
+  user: '<username>',
+  password: '<password>',
+  database: '<database_name>',
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0
+});
+
+module.exports = pool;
+
+
+Replace <db_server_ip>, <username>, <password>, <database_name> with the info from IT.
+
+Now your Node.js app will connect directly to the company database.
+
+Option B: Using GUI tool (optional)
+
+Download MySQL Workbench, HeidiSQL, or DBeaver.
+
+Create a new connection using the IP, port, username, password, and database.
+
+Test connection — if it works, you can see all tables and data.
+
+5️⃣ Firewall / permissions
+
+If connection fails:
+
+MySQL server might block remote connections.
+
+Your user might only be allowed from certain IPs.
+
+The firewall might block port 3306.
+
+In that case, IT will need to allow your PC IP and open the port.
+
+💡 Summary:
+
+To access the company’s new database:
+
+Get server IP, port, database name, username, password from IT.
+
+Ensure your PC is on the company LAN (or VPN).
+
+Test connectivity (ping, port 3306).
+
+Connect via Node.js, MySQL Workbench, or any client.
+
+
+
+
+// db.js (or create a new file like newDb.js)
+const mysql = require('mysql2/promise');
+
+// Existing company database
+const companyPool = mysql.createPool({
+  host: '192.168.0.213',
+  user: 'payrolluser',
+  password: 'malintha1234',
+  database: 'payroll_db',
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0
+});
+
+// New database
+const newDbPool = mysql.createPool({
+  host: '192.168.0.220',   // New DB IP
+  user: 'newuser',          // New DB user
+  password: 'newpassword',  // New DB password
+  database: 'new_db',       // New DB name
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0
+});
+
+module.exports = { companyPool, newDbPool };
